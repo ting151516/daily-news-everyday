@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
@@ -19,6 +20,23 @@ BASE = Path(__file__).resolve().parent / "示範來源"
 CWA_PATH = BASE / "cwa" / "F-D0047-073.json"
 SCHOOL_INDEX = BASE / "qingshan-es.example.edu.tw" / "news" / "index.html"
 SOCIAL_INDEX = BASE / "social.example.gov.tw" / "news" / "index.html"
+
+NEWS_FEEDS = [
+    # 國際新聞
+    {"cat": "國際新聞", "name": "BBC", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
+    {"cat": "國際新聞", "name": "NPR", "url": "https://feeds.npr.org/1001/rss.xml"},
+    {"cat": "國際新聞", "name": "德新社 DW", "url": "https://rss.dw.com/rdf/rss-en-all"},
+    # 生活時事
+    {"cat": "生活時事", "name": "BBC", "url": "https://feeds.bbci.co.uk/news/rss.xml"},
+    # 社會
+    {"cat": "社會", "name": "BBC", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
+    # 商業
+    {"cat": "商業", "name": "Investing", "url": "https://www.investing.com/rss/news.rss"},
+    # 股市
+    {"cat": "股市", "name": "Investing", "url": "https://www.investing.com/rss/news.rss"},
+    # 行銷
+    {"cat": "行銷", "name": "HubSpot", "url": "https://blog.hubspot.com/feed"},
+]
 
 MAX_ITEMS = 5
 CONFIG_PATH = Path.home() / ".config" / "morning-brief.env"
@@ -91,6 +109,47 @@ def load_news(index_path: Path) -> list[dict]:
     return items[:MAX_ITEMS]
 
 
+def _local_name(tag: str) -> str:
+    """XML tag 去除 namespace。"""
+    return tag.rsplit("}", 1)[-1]
+
+
+def _child_text(el: ET.Element, name: str) -> str:
+    """找子元素的文字內容。"""
+    for child in el:
+        if _local_name(child.tag) == name:
+            return (child.text or "").strip()
+    return ""
+
+
+def fetch_news(max_per_feed: int = 3) -> list[dict]:
+    """從各大新聞平台 RSS 抓取快訊（類似 Google Alerts），不抓過去資料庫。"""
+    items: list[dict] = []
+    for src in NEWS_FEEDS:
+        try:
+            req = urllib.request.Request(src["url"], headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                root = ET.fromstring(r.read())
+            count = 0
+            for elem in root.iter():
+                if _local_name(elem.tag) != "item":
+                    continue
+                title = _child_text(elem, "title")
+                if not title or count >= max_per_feed:
+                    continue
+                items.append({
+                    "cat": src["cat"],
+                    "source": src["name"],
+                    "title": title,
+                    "url": _child_text(elem, "link"),
+                    "pub": _child_text(elem, "pubDate"),
+                })
+                count += 1
+        except Exception:
+            continue
+    return items
+
+
 def weekday_zh(day: str) -> str:
     try:
         return "一二三四五六日"[datetime.strptime(day, "%Y-%m-%d").weekday()]
@@ -117,6 +176,20 @@ def build_brief() -> str:
     else:
         lines.append("今日暫無天氣資料")
     lines.append("")
+
+    lines.append("【新聞快訊】")
+    news = fetch_news()
+    by_cat: dict[str, list[dict]] = {}
+    for n in news:
+        by_cat.setdefault(n["cat"], []).append(n)
+    for cat in ("國際新聞", "生活時事", "社會", "商業", "股市", "行銷"):
+        cat_items = by_cat.get(cat, [])[:2]
+        if not cat_items:
+            continue
+        lines.append(f"【{cat}】")
+        for i, n in enumerate(cat_items, 1):
+            lines.append(f"{i}. [{n['source']}] {n['title']}")
+        lines.append("")
 
     lines.append("【青山國小消息】")
     if school:
