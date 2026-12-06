@@ -191,21 +191,6 @@ def build_brief() -> str:
             lines.append(f"{i}. [{n['source']}] {n['title']}")
         lines.append("")
 
-    lines.append("【青山國小消息】")
-    if school:
-        for i, n in enumerate(school, 1):
-            lines.append(f"{i}. {n['date']} {n['title']}")
-    else:
-        lines.append("暫無新消息")
-    lines.append("")
-
-    lines.append("【社會局補助】")
-    if social:
-        for i, n in enumerate(social, 1):
-            lines.append(f"{i}. {n['date']} {n['title']}")
-    else:
-        lines.append("暫無新公告")
-
     return "\n".join(lines)
 
 
