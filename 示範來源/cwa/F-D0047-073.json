@@ -1,0 +1,353 @@
+{
+ "success": "true",
+ "result": {
+  "resource_id": "F-D0047-073",
+  "fields": [
+   {
+    "id": "DatasetDescription",
+    "type": "String"
+   },
+   {
+    "id": "LocationsName",
+    "type": "String"
+   },
+   {
+    "id": "Dataid",
+    "type": "String"
+   },
+   {
+    "id": "LocationName",
+    "type": "String"
+   },
+   {
+    "id": "Geocode",
+    "type": "String"
+   },
+   {
+    "id": "Latitude",
+    "type": "String"
+   },
+   {
+    "id": "Longitude",
+    "type": "String"
+   },
+   {
+    "id": "ElementName",
+    "type": "String"
+   },
+   {
+    "id": "DataTime",
+    "type": "String"
+   },
+   {
+    "id": "StartTime",
+    "type": "Timestamp"
+   },
+   {
+    "id": "EndTime",
+    "type": "Timestamp"
+   },
+   {
+    "id": "Temperature",
+    "type": "String"
+   },
+   {
+    "id": "DewPoint",
+    "type": "String"
+   },
+   {
+    "id": "ApparentTemperature",
+    "type": "String"
+   },
+   {
+    "id": "ComfortIndex",
+    "type": "String"
+   },
+   {
+    "id": "ComfortIndexDescription",
+    "type": "String"
+   },
+   {
+    "id": "RelativeHumidity",
+    "type": "String"
+   },
+   {
+    "id": "WindDirection",
+    "type": "String"
+   },
+   {
+    "id": "WindSpeed",
+    "type": "String"
+   },
+   {
+    "id": "BeaufortScale",
+    "type": "String"
+   },
+   {
+    "id": "ProbabilityOfPrecipitation",
+    "type": "String"
+   },
+   {
+    "id": "Weather",
+    "type": "String"
+   },
+   {
+    "id": "WeatherCode",
+    "type": "String"
+   },
+   {
+    "id": "WeatherDescription",
+    "type": "String"
+   }
+  ]
+ },
+ "records": {
+  "Locations": [
+   {
+    "DatasetDescription": "臺灣各縣市鄉鎮未來3天天氣預報",
+    "LocationsName": "臺中市",
+    "Dataid": "D0047-073",
+    "Location": [
+     {
+      "LocationName": "北屯區",
+      "Geocode": "66000080",
+      "Latitude": "24.18473",
+      "Longitude": "120.67837",
+      "WeatherElement": [
+       {
+        "ElementName": "溫度",
+        "Time": [
+         {
+          "DataTime": "2026-09-28T06:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "24"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T07:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "24"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T08:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "25"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T09:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "26"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T10:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "27"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T11:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "28"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T12:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "29"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T13:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "30"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T14:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "31"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T15:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "31"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T16:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "30"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T17:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "29"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T18:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "28"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T19:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "27"
+           }
+          ]
+         },
+         {
+          "DataTime": "2026-09-28T20:00:00+08:00",
+          "ElementValue": [
+           {
+            "Temperature": "26"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "ElementName": "3小時降雨機率",
+        "Time": [
+         {
+          "StartTime": "2026-09-28T06:00:00+08:00",
+          "EndTime": "2026-09-28T09:00:00+08:00",
+          "ElementValue": [
+           {
+            "ProbabilityOfPrecipitation": "10"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T09:00:00+08:00",
+          "EndTime": "2026-09-28T12:00:00+08:00",
+          "ElementValue": [
+           {
+            "ProbabilityOfPrecipitation": "20"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T12:00:00+08:00",
+          "EndTime": "2026-09-28T15:00:00+08:00",
+          "ElementValue": [
+           {
+            "ProbabilityOfPrecipitation": "60"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T15:00:00+08:00",
+          "EndTime": "2026-09-28T18:00:00+08:00",
+          "ElementValue": [
+           {
+            "ProbabilityOfPrecipitation": "60"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T18:00:00+08:00",
+          "EndTime": "2026-09-28T21:00:00+08:00",
+          "ElementValue": [
+           {
+            "ProbabilityOfPrecipitation": "30"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "ElementName": "天氣現象",
+        "Time": [
+         {
+          "StartTime": "2026-09-28T06:00:00+08:00",
+          "EndTime": "2026-09-28T09:00:00+08:00",
+          "ElementValue": [
+           {
+            "Weather": "多雲",
+            "WeatherCode": "04"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T09:00:00+08:00",
+          "EndTime": "2026-09-28T12:00:00+08:00",
+          "ElementValue": [
+           {
+            "Weather": "多雲",
+            "WeatherCode": "04"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T12:00:00+08:00",
+          "EndTime": "2026-09-28T15:00:00+08:00",
+          "ElementValue": [
+           {
+            "Weather": "多雲午後短暫雷陣雨",
+            "WeatherCode": "22"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T15:00:00+08:00",
+          "EndTime": "2026-09-28T18:00:00+08:00",
+          "ElementValue": [
+           {
+            "Weather": "多雲午後短暫雷陣雨",
+            "WeatherCode": "22"
+           }
+          ]
+         },
+         {
+          "StartTime": "2026-09-28T18:00:00+08:00",
+          "EndTime": "2026-09-28T21:00:00+08:00",
+          "ElementValue": [
+           {
+            "Weather": "多雲",
+            "WeatherCode": "04"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
